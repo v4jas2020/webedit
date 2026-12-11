@@ -1,76 +1,68 @@
+// Decided to instead rewrite this cuz the last one was too annoying to edit / debug, and my IT teacher showed me an easier way that I could approch this system, you could call him Human Intelegence (HI)
 const Saugykla = (() => {
-    const IDX = "webedit:index";
-    const raktas_url = (u) => "webedit:rules:" + u;
-    async function getIdx() {
-        const d = await browser.storage.local.get(IDX);
-        return d[IDX] || {};
+    const raktas = (url) => "webedit:page" + url;
+    async function getpagerecord(url) {
+
+        const rak = raktas(url);
+        const stalcius = await browser.storage.local.get(rak);
+
+
+        return stalcius[rak] || {
+            active: null,
+            versions: []
+        };
     }
 
-    async function gautiTaisykles(url) {
 
-        const k = raktas_url(url);
+    async function saveVersion(url, title, html){
+        const book = await getpagerecord(url);
 
-        const res = await browser.storage.local.get(k);
+        const latest = book.versions[0]
 
-        const arr = res[k]?.taisykles;
 
-        if (!Array.isArray(arr)) return [];
-        return arr;
-    }
-
-    async function save_rules(url, title, rules) {
-
-        const idx = await getIdx();
-
-        const ts = Date.now();
-
-        if (rules.length === 0) {
-            await trintiPuslapi(url);
-            return;
+        if (latest?.html === html) {
+            book.active = latest.id;
+        } else {
+            const kopija = {
+                id: crypto.randomUUID(),
+                title,
+                html,
+                timestamp: Date.now()
+            };
+            book.versions.unshift(kopija);
+            book.active = kopija.id;
         }
-
-        idx[url] = { title: title || url, updatedAt: ts, count: rules.length };
+        // limituosim iki 20 versiju per viena puslapi kad nebutu storage problemu ar pns.
+        book.versions = book.versions.slice(0, 20);
+        await browser.storage.local.set({
+            [raktas(url)]: book
+        });
+        return book.active;
+    }
+    async function switchVersion(url, numeris) {
+        const book = await getpagerecord(url);
+        if (numeris !== null) {
+            const exists = book.versions.some(
+                v => v.id === numeris
+            );
+            if (!exists) throw new Error("Version not found");
+        }
+        book.active = numeris;
 
         await browser.storage.local.set({
-            [IDX]: idx,
-            [raktas_url(url)]: { taisykles: rules, updateAt: ts }
+            [raktas(url)]: book
         });
     }
-
-    async function addTaisykle(url, title, item) {
-        const list = await gautiTaisykles(url);
-
-        // sitas egzistuoja tik del to jeigu butu edge case kai zmogus paspaudzia 2-3 mygtukus per viena ms
-        const newRule = {
-            id: "r_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
-            ...item
-        };
-
-        list.push(newRule);
-        await save_rules(url, title, list);
-
-        return list;
-
+    async function getactivesnapshot(url) {
+        const book = await getpagerecord(url);
+        return book.versions.find(
+            v => v.id === book.active
+        ) || null;
     }
-    async function removeTaisykle(url, title, ruleId) {
-
-        const cur = await gautiTaisykles(url);
-        const after = cur.filter((item) => item.id !== ruleId)
-
-        await save_rules(url, title, after);
-
-        return after;
-
-    }
-    async function trintiPuslapi(url) {
-
-        const idx = await getIdx();
-        delete idx[url];
-
-        await browser.storage.local.set({ [IDX]: idx });
-        await browser.storage.local.remove(raktas_url())
-    }
-
-    return {getIdx, addTaisykle, removeTaisykle, trintiPuslapi, save_rules, gautiTaisykles};
-
+    return {
+        getpagerecord,
+        saveVersion,
+        getactivesnapshot,
+        switchVersion
+    };
 })();
