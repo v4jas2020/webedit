@@ -12,7 +12,7 @@
     }
     async function saveHtml() {
         const html_now = getHtml();
-        await Saugykla.saveVersion(PAGE_KEY, document.title, html_now)z
+        await Saugykla.saveVersion(PAGE_KEY, document.title, html_now);
         return {ok: true};
     }
     function applyHtml(html) {
@@ -48,5 +48,56 @@
         link.click();
         setTimeout(() => URL.revokeObjectURL(bloburl), 1500);
     }
-    async function gethistory() {} //baigsim cia
-}
+    async function gethistory() {
+
+        const arch = await Saugykla.getpagerecord(PAGE_KEY);
+        const copies = [];
+
+
+        for (const v of arch) {
+            copies.push({
+                id: v.id,
+                title: v.title,
+                timestamp: v.timestamp
+            });
+        }
+        return {versions: copies, active: arch.active};
+    }
+
+    browser.runtime.onMessage.addListener(async (msg) => {
+        console.log("WebEdit received:", msg) // another debug line
+        if (msg.type === "SAVE_HTML") {
+            await Saugykla.saveVersion(
+                PAGE_KEY, document.title, getHtml()
+            );
+            return {ok: true};
+        }
+
+        if (msg.type === "REVERT_HTML") {
+            await fullRevert();
+            return {ok: true};
+        }
+
+        if (msg.type === "GET_HISTORY") {
+            return await gethistory();
+        }
+
+        if (msg.type === "EXPORT_HTML") {
+            exportHtml();
+            return {ok: true};
+        }
+
+        if(msg.type === "RESTORE_VERSION") {
+            await Saugykla.switchVersion(PAGE_KEY, msg.versionId);
+            perkrauti();
+            return {ok: true};
+        }
+    });
+
+    (async () => {
+        const saved = await Saugykla.getactivesnapshot(PAGE_KEY);
+
+        if (saved && saved.html) applyHtml(saved.html);
+
+    })().catch(console.error);
+})();

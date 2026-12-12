@@ -1,4 +1,4 @@
-// Decided to instead rewrite this cuz the last one was too annoying to edit / debug, and my IT teacher showed me an easier way that I could approch this system, you could call him Human Intelegence (HI)
+// a way to store changes
 const Saugykla = (() => {
     const raktas = (url) => "webedit:page" + url;
     async function getpagerecord(url) {
