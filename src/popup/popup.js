@@ -30,7 +30,7 @@
         return await browser.tabs.sendMessage(tab.id, msg);
     }
 
-    async function runaction(txt, msg) {
+    async function runaction(msg, txt) { // arguments where reversed
 
         if (busy) return false;
         busy = true;
@@ -45,6 +45,7 @@
             if (!res?.ok) {
                 throw new Error("Response:" + JSON.stringify(res));
             }
+            pranesti(txt);
             return true;
         } catch (err) {
             pranesti(err.message); // temporary debug
@@ -83,7 +84,7 @@
                 btn.onclick = async () => {
                     const restored = await runaction({
                         type: "RESTORE_VERSION",
-                        version: v.id
+                        versionId: v.id
                     }, "Restoring previous version...");
 
                     if (restored) hist.hidden = true;

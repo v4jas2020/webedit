@@ -5,7 +5,7 @@
 
     function getHtml() {
         const copy = document.documentElement.cloneNode(true);
-        for (const script of copy.querySelectorALl("script")) {
+        for (const script of copy.querySelectorAll("script")) {
             script.remove()
         }
         return "<!DOCTYPE html>\n" + copy.outerHTML;
@@ -54,7 +54,7 @@
         const copies = [];
 
 
-        for (const v of arch) {
+        for (const v of arch.versions) {
             copies.push({
                 id: v.id,
                 title: v.title,
