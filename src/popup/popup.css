@@ -21,7 +21,7 @@ body {
     gap: 10px 6px;
 }
 .middle-buttons button {
-    width: 100px;
+    width: 108px;
     height: 32px;
     padding: 0;
     border: none;
@@ -52,7 +52,7 @@ body {
     background-image: url("../assets/versionbutton.png");
     background-size: 100% 100%;
 }
-.middle-buttons button :hover {
+.middle-buttons button:hover {
     filter: brightness(1.15);
     transform: scale(1.03);
 }
