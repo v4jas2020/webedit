@@ -3,30 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <title>WebEdit</title>
+    <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <div>
-        <b>WebEdit</b>
-        <span id="ver">0.1.0</span>
-    </div>
+    <div class="popup-shell">
+        <div class="middle-buttons">
+            <button id="btn-save" type="button" aria-label="Save changes"></button>
+            <button id="btn-revert" type="button" aria-label="Revert to original"></button>
+            <button id="btn-export" type="button" aria-label="Export HTML"></button>
+            <button id="btn-import" type="button" aria-label="Version history"></button>
+        </div>
 
-    <div align="center">
-        <button id="btn-save" type="button">Save changes</button>
-        <button id="btn-revert" type="button">Revert to original</button>
-        <button id="btn-export" type="button">Export HTML</button>
-    </div>
-
-    <div align="center">
-        <button id="btn-history" type="button">Version history</button>
+        <p id="status-msg"></p>
     </div>
 
     <div id="history-panel" hidden>
         <ul id="history-list"></ul>
     </div>
 
-    <p id="status-msg"></p>
-
 <script src="popup.js"></script>
-<script src="/storage.js"></script>
+<script src="../storage.js"></script>
 </body>
 </html>
