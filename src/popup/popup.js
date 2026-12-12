@@ -72,7 +72,7 @@
         for (const v of arch.versions) {
             const li = document.createElement("li");
             const btn = document.createElement("button");
-            const laikas = new Date(v.timestamp).toLocaleDateString(); // laikas is time in english
+            const laikas = new Date(v.timestamp).toLocaleString(); // laikas is time in english
 
             li.textContent = laikas + " ";
             if (v.id === arch.active) {
@@ -87,7 +87,10 @@
                         versionId: v.id
                     }, "Restoring previous version...");
 
-                    if (restored) hist.hidden = true;
+                    if (restored) {
+                        toggleHistory(false);
+                        document.body.classList.remove("history-open");
+                    }
                 };
             }
             li.appendChild(btn);
@@ -118,13 +121,23 @@
         runaction({type: "EXPORT_HTML"}, "Exporting as .html...");
     }
 
+    function toggleHistory(open) {
+        hist.hidden = !open;
+        document.body.classList.toggle("history-open", open);
+        history_btn.setAttribute("aria-expanded", String(open));
+        save_btn.disabled = open;
+        revert_btn.disabled = open;
+        export_btn.disabled = open;
+    }
     history_btn.onclick = async () => {
-        hist.hidden = !hist.hidden;
-        if (hist.hidden) return;
+        const open = hist.hidden;
+        toggleHistory(open);
+        if (!open) return;
+
         try {
             await loadhistory();
         } catch (err) {
-            pranesti("Could not load history, if it persists please inform the developer!")
+            hist_list.textContent = "Could not load history.";
             console.error(err);
         }
     };

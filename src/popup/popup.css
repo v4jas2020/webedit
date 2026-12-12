@@ -80,3 +80,54 @@ body {
 #history-list li {
     margin-bottom: 6px;
 }
+/* new animation / a way to display the history versions / it makes it look cleaner atleast */
+
+body.history-open #btn-save,
+body.history-open #btn-revert,
+body.history-open #btn-export {
+    display: none;
+}
+body.history-open .middle-buttons button {
+    top: 75px;
+    transform: translateX(-50%);
+}
+body.history-open #status-msg {
+    display: none;
+}
+#history-panel {
+    position: absolute;
+    top: 112px;
+    left: 20px;
+    right: 20px;
+    height: 20px;
+    padding: 0;
+    overflow-y: auto;
+}
+#history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#history-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff35;
+    backdrop-filter: blur(8px);
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+}
+#history-list button {
+    background: #ffffff45;
+    border: 1px solid #ffffff60;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#history-panel::-webkit-scrollbar {
+    display: none;
+}
+#history-panel {
+    scrollbar-width:thin;
+    scrollbar-color: #ffffff60 transparent;
+}
