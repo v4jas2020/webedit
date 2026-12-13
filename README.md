@@ -19,6 +19,12 @@
 
 [![Buy me and my club coffee](https://img.shields.io/badge/Buy%20me%20and%20my%20club%20coffee-00060f?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/v4jas) [![GitHub Stars](https://img.shields.io/github/stars/v4jas2020/webedit?style=for-the-badge&logo=github&label=Star%20this%20repo&color=gold)](https://github.com/v4jas2020/webedit)
 
+[![Firefox](https://img.shields.io/badge/Firefox-Download_ZIP-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/v4jas2020/webedit/releases/download/Version.1.F/webedit-0.1.0.zip)
+[![Chromium](https://img.shields.io/badge/Chromium-Download_ZIP-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/v4jas2020/webedit/releases/download/Version.1C/webedit-chromium-0.1.0.zip)
+
+[![Firefox Branch](https://img.shields.io/badge/Branch-Firefox-FF7139?style=for-the-badge&logo=git&logoColor=white)](https://github.com/v4jas2020/webedit/tree/main)
+[![Chromium Branch](https://img.shields.io/badge/Branch-Chromium-4285F4?style=for-the-badge&logo=git&logoColor=white)](https://github.com/v4jas2020/webedit/tree/chrome)
+
 [![Firefox](https://img.shields.io/badge/Firefox-Download-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/webeditv1/)
 [![Version](https://img.shields.io/badge/Version-0.1.1-8957E5?style=for-the-badge)](https://addons.mozilla.org/en-US/firefox/addon/webeditv1/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
@@ -60,6 +66,24 @@ Install WebEdit directly from the official Firefox Add-ons store.
     <img src="https://img.shields.io/badge/Add_to_Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Add to Firefox">
 </a>
 
+### Installation via GitHub Releases.
+
+[![Download Firefox](https://img.shields.io/badge/Firefox-Download_ZIP-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/v4jas2020/webedit/releases/download/Version.1.F/webedit-0.1.0.zip)
+
+1. Download the ZIP Archive from button above.
+2. Extract the ZIP Archive into a folder.
+3. Open Firefox and navigate to:
+
+```text
+about:debugging#/runtime/this-firefox
+```
+4. Click **Load Temporary Add-on**.
+5. Select the `manifest.json` file inside the extracted folder.
+
+And if you want start the repository too!
+
+> [!NOTE]
+> Firefox removes temporary installed extensions when browser restarts. For permanent use please download the extension from the official Firefox Add-ons store once it releases there!
 ### Manual Installation:
 
 
@@ -77,7 +101,8 @@ about:debugging#/runtime/this-firefox
 3. Select **Load Temporary Add-on**.
 4. Open `src/manifest.json`.
 
-The extension will remain install until Firefox is restarted.
+> [!NOTE]
+> Firefox removes temporary installed extensions when browser restarts. For permanent use please download the extension from the official Firefox Add-ons store once it releases there!
 
 ## Usage
 
@@ -95,13 +120,12 @@ select the version you want to restore.
 
 ## Development
 
-The plugin will stay like this, other than for graphical changes.
-
-A Branch of the repo containing a port or a repo called WebEdit Chrome will be made, if I can get the funding to put it to chrome store.
+The original Firefox Version is maintained on this `main` branch. </br>
+The Chromium version is available on [chrome branch](https://github.com/v4jas2020/webedit/tree/chrome), with downloadable builds in releases.
 
 ### Requirements:
 
-Firefox version 140 or above.
+Firefox version 140 or above. 
 
 
 ### Huge thanks to all the Mozilla people who wrote the documentations!
