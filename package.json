@@ -4,8 +4,7 @@
   "description": "An extention that allows you to edit any webpages html (locally), and save so it keeps even if u refresh",
   "private": "true",
   "scripts": {
-    "start": "web-ext run --source-dir=src",
-    "lint": "web-ext lint --source-dir=src",
+    "start": "web-ext run --source-dir=src --target=chromium",
     "build": "web-ext build --source-dir=src"
   },
   "devDependencies": {
