@@ -3,14 +3,20 @@
   "name": "WebEdit",
   "version": "0.1.0",
   "description": "Edit any HTML page, the css of that page, locally and then save it, restore previous versions, or export as HTMl.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage", "activeTab", "unlimitedStorage"],
   "icons": {
-    "48": "icons/iconv2.1.png",
-    "96": "icons/iconv2.png"
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
   },
   "action": {
     "default_title": "WebEdit",
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup/popup.html",
+    "default_icon":{
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "content_scripts": [
     {
