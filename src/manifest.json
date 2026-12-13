@@ -2,20 +2,11 @@
   "manifest_version": 3,
   "name": "WebEdit",
   "version": "0.1.0",
-  "description": "Edit any HTML page, the css of that page, locally and then save.",
+  "description": "Edit any HTML page, the css of that page, locally and then save it, restore previous versions, or export as HTMl.",
   "permissions": ["storage", "activeTab"],
   "icons": {
-    "48": "icons/iconv2.png",
-    "96": "icons/iconv2.1.png"
-  },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "webedit@local.dev",
-      "strict_min_version": "140.0",
-      "data_collection_permissions": {
-        "required": ["none"]
-      }
-    }
+    "48": "icons/iconv2.1.png",
+    "96": "icons/iconv2.png"
   },
   "action": {
     "default_title": "WebEdit",
