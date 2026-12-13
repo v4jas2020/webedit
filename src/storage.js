@@ -4,7 +4,7 @@ const Saugykla = (() => {
     async function getpagerecord(url) {
 
         const rak = raktas(url);
-        const stalcius = await browser.storage.local.get(rak);
+        const stalcius = await chrome.storage.local.get(rak);
 
 
         return stalcius[rak] || {
@@ -34,7 +34,7 @@ const Saugykla = (() => {
         }
         // limituosim iki 20 versiju per viena puslapi kad nebutu storage problemu ar pns.
         book.versions = book.versions.slice(0, 20);
-        await browser.storage.local.set({
+        await chrome.storage.local.set({
             [raktas(url)]: book
         });
         return book.active;
@@ -49,7 +49,7 @@ const Saugykla = (() => {
         }
         book.active = numeris;
 
-        await browser.storage.local.set({
+        await chrome.storage.local.set({
             [raktas(url)]: book
         });
     }

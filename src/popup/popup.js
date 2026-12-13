@@ -17,7 +17,7 @@
         statusmsg.textContent = txt;
     }
     async function sendMsg(msg) {
-        const tabs = await browser.tabs.query({
+        const tabs = await chrome.tabs.query({
             currentWindow: true,
             active: true
         });
@@ -27,7 +27,7 @@
         if (!tab || tab.id == null) {
             throw new Error("No active tab");
         }
-        return await browser.tabs.sendMessage(tab.id, msg);
+        return await chrome.tabs.sendMessage(tab.id, msg);
     }
 
     async function runaction(msg, txt) { // arguments where reversed

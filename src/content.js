@@ -64,7 +64,7 @@
         return {versions: copies, active: arch.active};
     }
 
-    browser.runtime.onMessage.addListener(async (msg) => {
+    async function msgprocess(msg) {
         console.log("WebEdit received:", msg) // another debug line
         if (msg.type === "SAVE_HTML") {
             await Saugykla.saveVersion(
@@ -92,6 +92,14 @@
             perkrauti();
             return {ok: true};
         }
+    }
+    chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+       msgprocess(msg)
+           .then(res => sendResponse(res))
+           .catch(err => {
+               console.error(err); sendResponse({ok: false, error: err.message})
+           });
+       return true;
     });
 
     (async () => {
