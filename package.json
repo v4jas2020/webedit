@@ -5,7 +5,7 @@
   "private": "true",
   "scripts": {
     "start": "web-ext run --source-dir=src --target=chromium",
-    "build": "web-ext build --source-dir=src"
+    "build": "web-ext build --source-dir=src --overwrite-dest --filename=WebEdit-Chromium-{version}.zip"
   },
   "devDependencies": {
     "@types/firefox-webext-browser": "^143.0.1",
