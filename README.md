@@ -1,8 +1,8 @@
 ﻿<div align="center">
-<img src="repositoryAssets/readmelogo.svg" width="400" alt="WebEdit Logo">
+<img src="repositoryAssets/icon128.svg" width="400" alt="WebEdit Logo">
 
 
-<img src="repositoryAssets/demo.gif" width="450" alt="WebEdit Demonstration">
+<img src="repositoryAssets/demo.gif" width="450" alt="WebEdit Demonstration (Firefox)">
 
 # WebEdit — The Best Local Web Editor
 
@@ -11,7 +11,7 @@
 
 <div align="center">
 
-**A local Firefox extension that makes temporary webpage modifications persistent. (Firefox Development Tool Edits in any HTML page can be saved!)**
+**Originally Developed as a Firefox Extension, now coming to Chromium Based Browsers!**
 
 </div>
 
@@ -30,10 +30,15 @@
 ![Fedora](https://img.shields.io/badge/Developed_on-Fedora-51A2DA?style=flat-square&logo=fedora&logoColor=white)
 </div>
 
+> [!IMPORTANT]
+> This is a branch of the original Firefox Project "WebEdit", it contains the port of WebEdit to Chromium. </br>
+> This is currently under development and not ready to use yet.
+></br> This is not available on the Chrome Web Store yet. (Lack of funds)
+
 ## About WebEdit
 WebEdit is a lightweight Firefox extension designed to save, or preserve local webpage modifications, even if you refresh the page.
 
-Normally, any changes you make through Firefox Developer Tools disappear after a refresh or a reload of a page. WebEdit solves this by allowing users to capture, and store a modified HTML page locally. Don't worry since you can always revert the changes in the plugin popup, or even switch between versions!
+Normally, any changes you make through The Developer Tools disappear after a refresh or a reload of a page. WebEdit solves this by allowing users to capture, and store a modified HTML page locally. Don't worry since you can always revert the changes in the plugin popup, or even switch between versions!
 
 There is also no need for an account, external servers or dependencies, everything is stored locally on your device. ***So this means:***
 
@@ -48,41 +53,54 @@ There is also no need for an account, external servers or dependencies, everythi
 | Export HTML | Download the modified webpage as an HTML file.<br/>Heck yeah, download any webpage too! |
 | Version History | Browse and restore previously saved versions,<br/>or older website versions that were saved.|
 | Local Storage | Keep modifications inside your browser.<br/>Nothing gets sent to  any external servers,<br/>your data stays with you. |
-| Liquid Glass UI | Custom-designed interface with smooth transitions.<br/>All made using Inkscape! |
+| Liquid Glass UI | Custom designed interface with smooth transitions.<br/>All made using Inkscape! |
+
+## Browser Compatibility
+
+| Browser | Status |
+| :--- | :--- |
+| Firefox (Original) | Available on Firefox Add-Ons and Source on Github. <br/> (The main branch)|
+| Google Chrome| In development|
+| Chromium| Beta Testing|
+| Ungoogled Chromium | Beta Testing|
+| Microsoft Edge | Planned |
+| Brave | Planned |
+| Opera | Planned |
 
 ## Installation
 
-### Firefox Add-ons | (Under review check the local install instead!)
+### Chrome Web Store:
 
-Install WebEdit directly from the official Firefox Add-ons store. 
+Install WebEdit directly from the official Chrome Web Store. (Unavailable)
 
-<a href="https://addons.mozilla.org/en-US/firefox/addon/webeditv1/">
-    <img src="https://img.shields.io/badge/Add_to_Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Add to Firefox">
-</a>
+**NOT SUBMITTED TO REVIEW SINCE I DO NOT HAVE FUNDING TO PAY, IF YOU WANT TO HELP SUPPORT ME IN KO-FI!**
+
 
 ### Manual Installation:
 
 
 1. Clone the repository
 ```bash
-git clone https://github.com/v4jas2020/webedit.git
+git clone -b chrome https://github.com/v4jas2020/webedit.git
 cd webedit
 ```
 
 2. Open Firefox and navigate to:
 ``` text
-about:debugging#/runtime/this-firefox
+chrome://extensions/
 ```
 
-3. Select **Load Temporary Add-on**.
-4. Open `src/manifest.json`.
+3. Enable **Developer mode**.
+4. Click **Load Unpacked**.
+5. Select the 'src' directory.
 
-The extension will remain install until Firefox is restarted.
+> [!Note]
+> Some features may not work correctly while the Chromium port is undergoing development.
 
 ## Usage
 
 1. Open any website. (Except the default page or settings pages.)
-2. Open Firefox Developer Tools using `F12` or `CTRL + SHIFT + I`.
+2. Open Developer Tools using `F12` or `CTRL + SHIFT + I`.
 3. Modify the webpage's HTML.
 4. Open WebEdit.
 5. Press **Save Page**.
@@ -95,21 +113,26 @@ select the version you want to restore.
 
 ## Development
 
-The plugin will stay like this, other than for graphical changes.
-
-A Branch of the repo containing a port or a repo called WebEdit Chrome will be made, if I can get the funding to put it to chrome store.
-
-### Requirements:
-
-Firefox version 140 or above.
+The chromium port is being developed on this branch, to avoid it interfering with the stable Firefox Version.
 
 
-### Huge thanks to all the Mozilla people who wrote the documentations!
+| Branch| Purpose|
+| :--- | :--- |
+| main | The Finished Firefox version|
+| Chrome/Chromed| Chromium based browser port/versions|
+
+### Chrome Developers Links I used to help in rewriting the code
+
+- [Chrome Extensions Documentation](https://developer.chrome.com/docs/extensions/)
+- [Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+- [Content Scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts)
+- [Storage API](https://developer.chrome.com/docs/extensions/reference/api/storage)
+
+These are the main documents I used to learn, so thanks to all the people who wrote them.
+
 
 ## Support the Project
 
-
-
-If you enjoy using WebEdit, consider supporting me, and my clubs coffee fund!
+If you enjoy using WebEdit, consider supporting me, so I could publish the extension and contribute to my clubs coffee fund!
 
 [![Buy me and my club coffee](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/v4jas)
