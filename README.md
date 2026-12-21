@@ -130,7 +130,7 @@ It can also be ```brave://extensions/ ; opera://extensions/ ; edge://extensions/
 1. Open any website. (Except the default page or settings pages.)
 2. Open Developer Tools using `F12` or `CTRL + SHIFT + I`.
 3. Modify the webpage's HTML.
-4. Open WebEdit.
+4. Open WebEdit. (From the extensions-dropdown, click webedit)
 5. Press **Save Page**.
 6. Refresh the website.
 
