@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 <img src="repositoryAssets/readmelogo.svg" width="400" alt="WebEdit Logo">
 
 
@@ -58,7 +58,7 @@ There is also no need for an account, external servers or dependencies, everythi
 
 ## Installation
 
-### Firefox Add-ons | (Under review check the local install instead!)
+### Firefox Add-ons |
 
 Install WebEdit directly from the official Firefox Add-ons store. 
 
@@ -66,7 +66,7 @@ Install WebEdit directly from the official Firefox Add-ons store.
     <img src="https://img.shields.io/badge/Add_to_Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Add to Firefox">
 </a>
 
-### Installation via GitHub Releases.
+### Installation via GitHub Releases. (If you wanna test)
 
 [![Download Firefox](https://img.shields.io/badge/Firefox-Download_ZIP-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/v4jas2020/webedit/releases/download/Version.1.F/webedit-0.1.0.zip)
 
