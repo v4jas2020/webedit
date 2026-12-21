@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 <img src="repositoryAssets/icon128.svg" width="400" alt="WebEdit Logo">
 
 
 <img src="repositoryAssets/demo.gif" width="450" alt="WebEdit Demonstration (Firefox)">
 
-# WebEdit — The Best Local Web Editor
+# WebEdit — The Best Local Web Editor (unbiased opinion)
 
 ## **Edit. Save. Restore.**
 </div>
