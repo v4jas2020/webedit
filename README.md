@@ -2,15 +2,16 @@
  ## FOR THE CHROMIUM SHIP LOOK AT THE CHROMIUM BRANCH
 </div>
 
+I know this will make the readme look bad but fucking read it atleast before saying your readme looks AI generated. I spent a long time putting in the pictures finding fucking ways to make the button logos, I made a slogan, I used satire and called it the best browser extensions and yall fucking wont go to read the entire readme, I spent so much trying to make it beautiful because its ofc on mozillas store, on chrome store (soon). What part of it is fucking AI, look at the time spent on the readme, I write markdown all the time when using social medias, if your looking for boring readmes I wont do them. I spoke about this in slack, maybe because you cant make such readmes doesnt mean I cant. if you though the slogan was AI generated fuck no since I though of that myself using a thing named "Human Intelegence" and my brain. Atleast say what part is AI.
+
 <div align="center">
 <img src="repositoryAssets/readmelogo.svg" width="400" alt="WebEdit Logo">
 
 
 <img src="repositoryAssets/demo.gif" width="450" alt="WebEdit Demonstration">
 
-# WebEdit — The Best Local Web Editor
+# WebEdit — ~~The Best Local Web Editor~~ I made up this part
 
-## **Edit. Save. Restore.**
 </div>
 
 <div align="center">
@@ -47,7 +48,7 @@ Normally, any changes you make through Firefox Developer Tools disappear after a
 
 There is also no need for an account, external servers or dependencies, everything is stored locally on your device. ***So this means:***
 
-### * NO ACCOUNTS, NO EXTERNAL SERVERS*
+### * NO ACCOUNTS, NO EXTERNAL SERVERS NEEDED*
 
 ## Features:
 
